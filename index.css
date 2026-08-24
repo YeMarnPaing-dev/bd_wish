@@ -1,0 +1,510 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.2),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(255, 255, 255, 0.15),
+      transparent 25%
+    ),
+    linear-gradient(135deg, #ff758c, #ff7eb3, #ffb6c1);
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow-x: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: clamp(20px, 5vw, 60px) 15px;
+
+  position: relative;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+  width: min(100%, 700px);
+
+  padding: clamp(25px, 6vw, 50px) clamp(18px, 5vw, 40px);
+
+  border-radius: clamp(20px, 5vw, 30px);
+
+  background: rgba(255, 255, 255, 0.16);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  animation: appear 1.5s ease;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   CARD ANIMATION
+========================= */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   MAIN HEART
+========================= */
+
+.heart {
+  font-size: clamp(45px, 12vw, 70px);
+
+  animation: heartbeat 1.2s infinite;
+
+  margin-bottom: clamp(10px, 3vw, 15px);
+
+  line-height: 1;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+  font-size: clamp(32px, 8vw, 70px);
+
+  line-height: 1.1;
+
+  margin-bottom: 15px;
+
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+  overflow-wrap: break-word;
+}
+
+.name {
+  color: #fff4a8;
+  display: inline-block;
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+
+.subtitle {
+  font-size: clamp(15px, 3vw, 20px);
+
+  line-height: 1.5;
+
+  margin-bottom: clamp(15px, 4vw, 25px);
+}
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo {
+  width: clamp(120px, 35vw, 180px);
+  height: clamp(120px, 35vw, 180px);
+
+  max-width: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  border: clamp(4px, 1vw, 6px) solid white;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  margin: clamp(15px, 4vw, 25px) auto;
+
+  display: block;
+
+  transition: transform 0.4s ease;
+}
+
+.photo:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+  width: 100%;
+  max-width: 580px;
+
+  margin: 20px auto;
+
+  font-size: clamp(14px, 2.5vw, 17px);
+
+  line-height: 1.8;
+
+  overflow-wrap: break-word;
+}
+
+.message strong {
+  color: #fff4a8;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+  width: auto;
+  max-width: 100%;
+
+  border: none;
+
+  padding: clamp(12px, 3vw, 15px) clamp(20px, 6vw, 30px);
+
+  border-radius: 50px;
+
+  background: white;
+
+  color: #ff4f81;
+
+  font-size: clamp(14px, 3vw, 17px);
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 20px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  white-space: normal;
+}
+
+button:hover {
+  transform: scale(1.08);
+
+  background: #fff0f5;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   SURPRISE
+========================= */
+
+#surprise {
+  display: none;
+
+  width: 100%;
+
+  margin-top: clamp(20px, 5vw, 30px);
+
+  padding: 0 5px;
+
+  animation: fadeIn 1s ease;
+}
+
+#surprise h2 {
+  font-size: clamp(22px, 5vw, 32px);
+
+  line-height: 1.3;
+
+  margin-bottom: 15px;
+}
+
+#surprise p {
+  font-size: clamp(14px, 2.5vw, 17px);
+
+  line-height: 1.8;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-heart {
+  position: fixed;
+
+  bottom: -50px;
+
+  font-size: 25px;
+
+  animation: floatUp linear forwards;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  user-select: none;
+
+  will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+
+    opacity: 0;
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  margin-top: clamp(20px, 5vw, 30px);
+
+  font-size: clamp(11px, 2vw, 14px);
+
+  opacity: 0.8;
+}
+
+/* =========================
+   SMALL PHONES
+   320px - 480px
+========================= */
+
+@media (max-width: 480px) {
+  .container {
+    align-items: flex-start;
+
+    padding: 20px 10px 30px;
+  }
+
+  .card {
+    width: 100%;
+
+    padding: 30px 15px;
+
+    border-radius: 22px;
+  }
+
+  .heart {
+    font-size: 50px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 10vw, 42px);
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .message {
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+
+  .photo {
+    width: 140px;
+    height: 140px;
+  }
+
+  button {
+    width: 100%;
+
+    max-width: 320px;
+
+    padding: 13px 18px;
+
+    font-size: 14px;
+  }
+
+  #surprise h2 {
+    font-size: 23px;
+  }
+
+  #surprise p {
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   VERY SMALL PHONES
+   320px and below
+========================= */
+
+@media (max-width: 350px) {
+  .container {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .card {
+    padding: 25px 12px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .heart {
+    font-size: 45px;
+  }
+
+  .photo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .message {
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   TABLETS
+   481px - 768px
+========================= */
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .card {
+    max-width: 650px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 8vw, 60px);
+  }
+
+  .message {
+    max-width: 90%;
+  }
+}
+
+/* =========================
+   LAPTOPS / DESKTOP
+   769px+
+========================= */
+
+@media (min-width: 769px) {
+  .card {
+    padding: 50px 40px;
+  }
+
+  .photo {
+    width: 180px;
+    height: 180px;
+  }
+
+  button {
+    min-width: 250px;
+  }
+}
+
+/* =========================
+   LARGE SCREENS
+   1400px+
+========================= */
+
+@media (min-width: 1400px) {
+  .card {
+    max-width: 750px;
+  }
+
+  .container {
+    padding: 60px;
+  }
+}
+
+/* =========================
+   REDUCE ANIMATION
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
